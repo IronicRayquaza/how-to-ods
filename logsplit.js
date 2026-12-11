@@ -18,6 +18,7 @@ function mergeResults(lists, limit) {
   const seen = new Set();
   for (let i = 0; i < lists.length && out.length < limit; i++) {
     for (const r of lists[i]) {
+      if (out.length >= limit) break;
       const key = r.chunk.file + ':' + r.chunk.line;
       if (!seen.has(key)) {
         seen.add(key);
