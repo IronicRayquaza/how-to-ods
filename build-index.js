@@ -29,6 +29,6 @@ for (const file of walk(root)) {
         for (const item of found) chunks.push(item);
     }
 }
-const outContent = 'const DOCS = ' + JSON.stringify(chunks) + ';\n' + 'if (typeof module !== "undefined") { module.exports = { DOCS }; }\n';
+const outContent = 'const DOCS = ' + JSON.stringify(chunks) + ';\nif (typeof window !== \'undefined\') { window.DOCS = DOCS; }\nif (typeof module !== \'undefined\') { module.exports = { DOCS }; }\n';
 fs.writeFileSync(out, outContent);
 console.log(chunks.length + ' sections written to ' + out + ' (' + errorCount + ' error messages)');
