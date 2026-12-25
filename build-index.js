@@ -23,7 +23,8 @@ for (const file of walk(root)) {
         for (const section of splitMarkdown(rel, content)) {
             if (section.text.length >= 40) chunks.push(section);
         }
-    } else if (isErrorSource(rel)) {
+    }
+    if (isErrorSource(rel)) {
         const found = errorChunks(rel, fs.readFileSync(file, 'utf8'));
         errorCount += found.length;
         for (const item of found) chunks.push(item);
